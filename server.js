@@ -114,7 +114,14 @@ app.post('/enroll', (req, res) => {
             return res.status(500).json({ success: false, message: 'Error enrolling in course' });
         }
 
-        return res.json({ success: true, message: 'Successfully enrolled in course' });
+        // return res.json({ success: true, message: 'Successfully enrolled in course' });
+        return res.status(401).send(`
+            <script>
+                alert('Enrolled successfully');
+                window.location.href = '/user_dashboard'; // Replace with your login page or desired URL
+            </script>
+        `);
+        
     });
 });
 
@@ -240,7 +247,15 @@ app.post('/classes_web', (req, res) => {
         
         // If user is already enrolled
         if (result.length > 0) {
-            return res.status(400).send('Already enrolled in this course');
+            // return res.status(400).send('Already enrolled in this course');
+
+            return res.status(401).send(`
+                <script>
+                    alert('Already enrolled to course');
+                    window.location.href = '/user_dashboard'; // Replace with your login page or desired URL
+                </script>
+            `);
+            
         }
 
         // Insert query to add course enrollment
@@ -289,7 +304,12 @@ app.post('/classes_cn', (req, res) => {
         
         // If user is already enrolled
         if (result.length > 0) {
-            return res.status(400).send('Already enrolled in this course');
+            return res.status(401).send(`
+                <script>
+                    alert('Already enrolled to course');
+                    window.location.href = '/user_dashboard'; // Replace with your login page or desired URL
+                </script>
+            `);
         }
 
         // Insert query to add course enrollment
@@ -341,7 +361,12 @@ app.post('/classes_ai', (req, res) => {
         
         // If user is already enrolled
         if (result.length > 0) {
-            return res.status(400).send('Already enrolled in this course');
+            return res.status(401).send(`
+                <script>
+                    alert('Already enrolled to course');
+                    window.location.href = '/user_dashboard'; // Replace with your login page or desired URL
+                </script>
+            `);
         }
 
         // Insert query to add course enrollment
@@ -390,7 +415,12 @@ app.post('/classes_py', (req, res) => {
         
         // If user is already enrolled
         if (result.length > 0) {
-            return res.status(400).send('Already enrolled in this course');
+            return res.status(401).send(`
+                <script>
+                    alert('Already enrolled to course');
+                    window.location.href = '/user_dashboard'; // Replace with your login page or desired URL
+                </script>
+            `);
         }
 
         // Insert query to add course enrollment
@@ -491,8 +521,8 @@ app.get('/enroll_ai', (req, res) => {
 //this is enrol for cn
 app.get('/enroll_cn', (req, res) => {
     // const { course_name } = req.body;  // Access course_name from form submission
-    const course_name = req.body;//"Computer Networks";
-
+    //const course_name = req.body;//"Computer Networks";
+    course_name = "Computer Networks";
     if (!course_name) {
         return res.status(400).json({
             success: false,
@@ -504,7 +534,7 @@ app.get('/enroll_cn', (req, res) => {
     const query = `
         SELECT video FROM courses WHERE course_name = ?
     `;
-
+    console.log(course_name)
     conn.query(query, [course_name], (err, result) => {
         if (err) {
             console.error(err);
@@ -591,7 +621,7 @@ app.get("/classes-py",(req,res) =>{
   });
 
 // Start the server
-const PORT = 3010;
+const PORT = 3000;
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
 });
@@ -663,6 +693,52 @@ app.get('/video/:course_name', (req, res) => {
             res.status(404).send('Video not found');
         }
     });
+});
+
+app.get("/ai_document" ,(req,res) =>{
+    res.render("ai_document");
+})
+
+app.get("/cn_document" ,(req,res) =>{
+    res.render("cn_document");
+})
+
+app.get("/py_document" ,(req,res) =>{
+    res.render("py_document");
+})
+
+app.get("/web_document" ,(req,res) =>{
+    res.render("web_document");
+})
+
+app.get('/logout', (req, res) => {
+    if (req.session) {
+        // Destroy the session
+        req.session.destroy((err) => {
+            if (err) {
+                console.error(err);
+                return res.status(500).send('Error occurred during logout.');
+            }
+            res.redirect('/'); // Redirect to login or another page
+        });
+    } else {
+        res.redirect('/'); // If no session, redirect to login
+    }
+});
+
+app.get('/back', (req, res) => {
+    if (req.session) {
+        // Destroy the session
+        req.session.destroy((err) => {
+            if (err) {
+                console.error(err);
+                return res.status(500).send('Error occurred during logout.');
+            }
+            res.redirect('/user_profile'); // Redirect to login or another page
+        });
+    } else {
+        res.redirect('/user_profile'); // If no session, redirect to login
+    }
 });
 
 // Handle File Upload

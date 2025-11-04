@@ -167,7 +167,13 @@ exports.user_login =  (req, res) => {
   const query = 'SELECT * FROM users WHERE usn = ? AND password = ?';
   conn.query(query, [usn, password], (err, results) => {
       if (err || results.length === 0) {
-          return res.status(401).send('Invalid login credentials');
+        return res.status(401).send(`
+            <script>
+                alert('Invalid login credentials');
+                window.location.href = '/'; // Replace with your login page or desired URL
+            </script>
+        `);
+        
       }
 
       req.session.user = {

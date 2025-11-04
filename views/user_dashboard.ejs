@@ -198,7 +198,8 @@
             background-image: url("https://coolbackgrounds.io/images/backgrounds/index/ranger-4df6c1b6.png");
             background-repeat: no-repeat ;
             background-size: 100%;
-            color: #333;
+            color: #fff;
+            font-size: large;
             margin: 0;
         }
 
@@ -252,7 +253,7 @@
         .dashboard h1 {
             font-size: 36px;
             margin-bottom: 20px;
-            color: #1d3557;
+            color: #fff;
         }
 
         .course-selection {
@@ -318,18 +319,18 @@
 
     <!-- Navigation Bar -->
     <nav>
-        <div class="logo">Dashboard</div>
+        <div class="logo">TECHNICAL KNOWLEDGE FOR FUTURISTIC EDUCATION</div>
         <ul>
             <!-- <li><a href="/user_login">Login</a></li> -->
             <li><a href="/user_profile">Profile</a></li>
-            <li><a href="#">Logout</a></li>
+            <li><a href="logout">Logout</a></li>
         </ul>
     </nav>
 
     <!-- Dashboard Content -->
     <div class="dashboard">
         <!-- <h1>Welcome to Your Dashboard!</h1> -->
-         <h1>Available course are</h1>
+         <h1>Available Courses</h1>
         <p>Select a course to get started:</p>
 
         <!-- Course Selection Section -->
@@ -353,7 +354,7 @@
                 <p>Learn the advanced techniques in CN.</p>
                 <!-- <button class="btn" onclick="enrollCourse('Computer Networks')">Enroll Now</button> -->
                 <form action="/classes_cn" method="POST">
-                    <input type="hidden" name="course_name" value="Web Development">
+                    <input type="hidden" name="course_name" value="Computer Network">
                     <button type="submit" class="btn">Enroll Now</button>
                      <a href="/classes-cn" class="btn">Courses</a>
                 </form>
@@ -364,7 +365,7 @@
                 <p>Learn the basics of Artificial intelligence.</p>
                 <!-- <button class="btn" onclick="enrollCourse('Artificial Intelligence')">Enroll Now</button> -->
                 <form action="/classes_ai" method="POST">
-                    <input type="hidden" name="course_name" value="Web Development">
+                    <input type="hidden" name="course_name" value="Artificial Intelligence">
                     <button type="submit" class="btn">Enroll Now</button>
                      <a href="/classes-ai" class="btn">Courses</a>
                 </form>
@@ -375,9 +376,9 @@
                 <p>Learn the essentials of Python programming.</p>
                 <!-- <button class="btn" onclick="enrollCourse('Python Programming')">Enroll Now</button> -->
                 <form action="/classes_py" method="POST">
-                    <input type="hidden" name="course_name" value="Web Development">
+                    <input type="hidden" name="course_name" value="Python Programming">
                     <button type="submit" class="btn">Enroll Now</button>
-                     <a href="/classes-py" class="btn">Courses</a>
+                     <a href="/classes_py" class="btn">Courses</a>
                 </form> 
             </div>
         </div>

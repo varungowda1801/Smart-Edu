@@ -16,7 +16,13 @@ exports.user_reg = (req, res) => {
         return res.status(500).send('Error saving user data');
       }
   
-      res.status(200).send('User registered successfully');
+      res.status(200).send(`
+        <script>
+            alert('User registered successfully');
+            window.location.href = "/"; // Replace with your target URL
+        </script>
+    `);
+    
     });
   };
   

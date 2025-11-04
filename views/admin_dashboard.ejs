@@ -171,8 +171,7 @@
 <body>
     <!-- Navbar with links -->
     <nav>
-        <a href="/admin-dashboard">Dashboard</a>
-        <a href="/register-course">Register Course</a> <!-- Button to go to course registration -->
+        <a href="/register-course">Register Users</a> <!-- Button to go to course registration -->
         <a href="/logout">Logout</a>
     </nav>
 
@@ -209,7 +208,7 @@
         </tbody>
     </table>
 
-    <h2>Register New Course</h2>
+    <h2>Upload Video for a course</h2>
     <!-- Form to register a new course, including video upload -->
     <form action="/register-course" method="POST" enctype="multipart/form-data">
         <table>
@@ -230,7 +229,7 @@
                 <td><input type="file" id="video" name="video" accept="video/*" required></td>
             </tr>
             <tr>
-                <td colspan="2"><input type="submit" value="Register Course"></td>
+                <td colspan="2"><input type="submit" value="Upload video"></td>
             </tr>
         </table>
     </form>
